@@ -1519,3 +1519,17 @@ a.contact-card:hover {
         text-align: center;
     }
 }
+
+/* Scroll progress bar */
+.scroll-progress {
+   position: fixed;
+   top: 0;
+   left: 0;
+   right: 0;
+   height: 3px;
+   background: linear-gradient(90deg, #6366f1, #06b6d4);
+   transform-origin: 0 50%;
+   z-index: 2000;
+}
+
+.tech-stack span { display: inline-block; }

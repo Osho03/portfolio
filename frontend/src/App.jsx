@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { motion } from 'framer-motion';
+import { motion, MotionConfig, useScroll, useSpring } from 'framer-motion';
 import {
   FaCss3Alt,
   FaFigma,
@@ -32,6 +32,16 @@ const staggerContainer = {
       staggerChildren: 0.2
     }
   }
+};
+
+const popIn = {
+  hidden: { opacity: 0, scale: 0.6, y: 20 },
+  visible: { opacity: 1, scale: 1, y: 0, transition: { type: 'spring', stiffness: 260, damping: 18 } }
+};
+
+const staggerFast = {
+  hidden: {},
+  visible: { transition: { staggerChildren: 0.08 } }
 };
 
 function FirebaseIcon({ className, size = 38 }) {
@@ -140,6 +150,8 @@ function App() {
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     return savedTheme || (prefersDark ? 'dark' : 'light');
   });
+  const { scrollYProgress } = useScroll();
+  const progress = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 });
   const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [contactStatus, setContactStatus] = useState({ type: '', message: '' });
 
@@ -210,7 +222,8 @@ function App() {
   };
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
+      <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <nav className="navbar">
         <div className="logo">Osho M</div>
         <div className="nav-links">
@@ -265,7 +278,14 @@ function App() {
             </motion.div>
           </div>
           <motion.div className="image-right" variants={fadeInUp}>
-            <img className="hero-photo" src="/osho-photo.png" alt="Portrait of Osho M." />
+            <motion.img
+              className="hero-photo"
+              src="/osho-photo.png"
+              alt="Portrait of Osho M."
+              animate={{ y: [0, -12, 0] }}
+              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
+              whileHover={{ rotate: -1.5, scale: 1.02 }}
+            />
           </motion.div>
         </motion.section>
 
@@ -295,9 +315,9 @@ function App() {
               <div className="project-content">
                 <h3 className="animated-title">MentorAI - AI Mentoring Platform</h3>
                 <p className="project-desc">"As a student, I struggled to find the right project ideas, validate my skills, and know if my resume was ATS-ready. So I built the tool I wish I had."<br /><br />MentorAI is a comprehensive platform featuring personalized AI roadmaps, an AI coding mentor chat, ATS Resume Scanners, and integrated YouTube/GitHub resources to guide developers and students.</p>
-                <div className="tech-stack">
-                  <span>Next.js</span><span>React</span><span>TypeScript</span><span>Tailwind CSS</span><span>Supabase</span><span>Groq AI</span>
-                </div>
+                <motion.div className="tech-stack" variants={staggerFast}>
+                  <motion.span variants={popIn}>Next.js</motion.span><motion.span variants={popIn}>React</motion.span><motion.span variants={popIn}>TypeScript</motion.span><motion.span variants={popIn}>Tailwind CSS</motion.span><motion.span variants={popIn}>Supabase</motion.span><motion.span variants={popIn}>Groq AI</motion.span>
+                </motion.div>
                 <div className="project-links">
                   <a href="https://lnkd.in/g9N9wn2D" target="_blank" rel="noreferrer" className="project-demo-button">Live Demo</a>
                   <a href="https://lnkd.in/gXnZvsYj" target="_blank" rel="noreferrer" className="btn-github">
@@ -319,9 +339,9 @@ function App() {
               <div className="project-content">
                 <h3 className="animated-title">UrbanEye - AI-Powered Civic Reporting</h3>
                 <p className="project-desc">"See it. Report it. Improve your city."<br /><br />UrbanEye is a full-stack application that connects citizens and city administrators using AI to make issue reporting, tracking, and resolution faster and more effective. Citizens can report issues using photos, while the integrated Google Gemini AI automatically detects, classifies, and prioritizes problems.</p>
-                <div className="tech-stack">
-                  <span>Flutter</span><span>React.js</span><span>Python (Flask)</span><span>MongoDB Atlas</span><span>Google Gemini</span>
-                </div>
+                <motion.div className="tech-stack" variants={staggerFast}>
+                  <motion.span variants={popIn}>Flutter</motion.span><motion.span variants={popIn}>React.js</motion.span><motion.span variants={popIn}>Python (Flask)</motion.span><motion.span variants={popIn}>MongoDB Atlas</motion.span><motion.span variants={popIn}>Google Gemini</motion.span>
+                </motion.div>
                 <div className="project-links">
                   <a href="https://lnkd.in/gXmM9d6H" target="_blank" rel="noreferrer" className="project-demo-button">Try App (APK)</a>
                   <a href="https://lnkd.in/gsZuNB4i" target="_blank" rel="noreferrer" className="btn-github">
@@ -341,9 +361,9 @@ function App() {
               <div className="project-content">
                 <h3 className="animated-title">Sarcasm Detection in News Headlines</h3>
                 <p className="project-desc">A hybrid CNN-LSTM model with GloVe word embeddings for detecting sarcasm in news headlines. The project reached 81.4% accuracy on unseen headlines and includes evaluation charts and a desktop GUI.</p>
-                <div className="tech-stack">
-                  <span>Python</span><span>TensorFlow/Keras</span><span>GloVe</span><span>NLTK</span><span>scikit-learn</span><span>PyQt5</span>
-                </div>
+                <motion.div className="tech-stack" variants={staggerFast}>
+                  <motion.span variants={popIn}>Python</motion.span><motion.span variants={popIn}>TensorFlow/Keras</motion.span><motion.span variants={popIn}>GloVe</motion.span><motion.span variants={popIn}>NLTK</motion.span><motion.span variants={popIn}>scikit-learn</motion.span><motion.span variants={popIn}>PyQt5</motion.span>
+                </motion.div>
               </div>
             </motion.div>
           </div>
@@ -358,18 +378,18 @@ function App() {
             {skillGroups.map((group) => (
               <motion.div className="skill-group" variants={fadeInUp} key={group.title}>
                 <h3>{group.title}</h3>
-                <div className="skill-items">
+                <motion.div className="skill-items" variants={staggerFast}>
                   {group.skills.map((skill) => {
                     const Icon = skill.icon;
 
                     return (
-                      <div className="skill-card" key={skill.name}>
+                      <motion.div className="skill-card" variants={popIn} key={skill.name}>
                         <Icon className={`skill-icon ${skill.style}`} size={38} aria-hidden="true" />
                         <span className="skill-name">{skill.name}</span>
-                      </div>
+                      </motion.div>
                     );
                   })}
-                </div>
+                </motion.div>
               </motion.div>
             ))}
           </div>
@@ -476,7 +496,7 @@ function App() {
           </section>
         </div>
       )}
-    </>
+    </MotionConfig>
   );
 }
 
