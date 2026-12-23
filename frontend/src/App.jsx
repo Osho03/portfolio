@@ -1,5 +1,14 @@
-import { useState, useEffect } from 'react';
-import { motion, MotionConfig, useScroll, useSpring } from 'framer-motion';
+import { useState, useEffect, useRef } from 'react';
+import { AnimatePresence, motion, MotionConfig, useScroll, useSpring } from 'framer-motion';
+import {
+  ActiveNavLinks,
+  HeroAmbientBackdrop,
+  ParallaxHeroPhoto,
+  ProjectCarousel,
+  RoleCycler,
+  SkillsMarquee,
+  TiltProjectCard,
+} from './components/MotionPrimitives';
 import {
   FaCss3Alt,
   FaFigma,
@@ -144,7 +153,22 @@ const socialLinks = [
   },
 ];
 
+const navItems = [
+  { id: 'welcome', label: 'Home' },
+  { id: 'about', label: 'About' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'contact', label: 'Contact' },
+];
+
+const heroRoles = [
+  'Final-Year CSE Student & Full-Stack Developer',
+  'AI & LLM Application Builder',
+  'React, Python & Flutter Engineer',
+];
+
 function App() {
+  const heroRef = useRef(null);
   const [theme, setTheme] = useState(() => {
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
@@ -226,13 +250,7 @@ function App() {
       <motion.div className="scroll-progress" style={{ scaleX: progress }} aria-hidden="true" />
       <nav className="navbar">
         <div className="logo">Osho M</div>
-        <div className="nav-links">
-          <a href="#welcome">Home</a>
-          <a href="#about">About</a>
-          <a href="#projects">Projects</a>
-          <a href="#skills">Skills</a>
-          <a href="#contact">Contact</a>
-        </div>
+        <ActiveNavLinks items={navItems} />
         <label className="theme-switch" aria-label="Toggle theme">
           <input className="theme-switch__checkbox" type="checkbox" checked={theme === 'dark'} onChange={toggleTheme} />
           <div className="theme-switch__container">
@@ -256,11 +274,14 @@ function App() {
       </nav>
 
       <main>
-        <motion.section id="welcome" className="welcome-section" initial="hidden" animate="visible" variants={staggerContainer}>
+        <motion.section id="welcome" ref={heroRef} className="welcome-section" initial="hidden" animate="visible" variants={staggerContainer}>
+          <HeroAmbientBackdrop containerRef={heroRef} />
           <div className="content-left">
             <motion.p className="greeting" variants={fadeInUp}>Hello, I am</motion.p>
             <motion.h1 className="name" variants={fadeInUp}>Osho</motion.h1>
-            <motion.h2 className="role" variants={fadeInUp}>Final-Year Computer Science and Engineering Student</motion.h2>
+            <motion.h2 className="role" variants={fadeInUp}>
+              <RoleCycler roles={heroRoles} />
+            </motion.h2>
             <motion.p className="college" variants={fadeInUp}>at Mailam Engineering College</motion.p>
             <motion.a className="hero-start-button" href="#about" variants={fadeInUp}>
               <strong>GET STARTED</strong>
@@ -278,14 +299,7 @@ function App() {
             </motion.div>
           </div>
           <motion.div className="image-right" variants={fadeInUp}>
-            <motion.img
-              className="hero-photo"
-              src="/osho-photo.png"
-              alt="Portrait of Osho M."
-              animate={{ y: [0, -12, 0] }}
-              transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
-              whileHover={{ rotate: -1.5, scale: 1.02 }}
-            />
+            <ParallaxHeroPhoto src="/osho-photo.png" alt="Portrait of Osho M." />
           </motion.div>
         </motion.section>
 
@@ -306,12 +320,14 @@ function App() {
 
           <div className="projects-grid">
             {/* MentorAI */}
-            <motion.div className="project-card" variants={fadeInUp}>
-              <div className="project-image-gallery">
-                <img src="/mentorai1.png" alt="MentorAI Homepage" className="project-img" />
-                <img src="/mentorai2.png" alt="MentorAI Results" className="project-img" />
-                <img src="/mentorai3.png" alt="MentorAI Chat" className="project-img" />
-              </div>
+            <TiltProjectCard variants={fadeInUp}>
+              <ProjectCarousel
+                images={[
+                  { src: '/mentorai1.png', alt: 'MentorAI Homepage' },
+                  { src: '/mentorai2.png', alt: 'MentorAI Results' },
+                  { src: '/mentorai3.png', alt: 'MentorAI Chat' },
+                ]}
+              />
               <div className="project-content">
                 <h3 className="animated-title">MentorAI - AI Mentoring Platform</h3>
                 <p className="project-desc">"As a student, I struggled to find the right project ideas, validate my skills, and know if my resume was ATS-ready. So I built the tool I wish I had."<br /><br />MentorAI is a comprehensive platform featuring personalized AI roadmaps, an AI coding mentor chat, ATS Resume Scanners, and integrated YouTube/GitHub resources to guide developers and students.</p>
@@ -328,14 +344,16 @@ function App() {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </TiltProjectCard>
 
             {/* UrbanEye */}
-            <motion.div className="project-card" variants={fadeInUp}>
-              <div className="project-image-gallery">
-                <img src="/urbaneye1.png" alt="UrbanEye Mobile App" className="project-img" />
-                <img src="/urbaneye2.png" alt="UrbanEye Admin Dashboard" className="project-img" />
-              </div>
+            <TiltProjectCard variants={fadeInUp}>
+              <ProjectCarousel
+                images={[
+                  { src: '/urbaneye1.png', alt: 'UrbanEye Mobile App' },
+                  { src: '/urbaneye2.png', alt: 'UrbanEye Admin Dashboard' },
+                ]}
+              />
               <div className="project-content">
                 <h3 className="animated-title">UrbanEye - AI-Powered Civic Reporting</h3>
                 <p className="project-desc">"See it. Report it. Improve your city."<br /><br />UrbanEye is a full-stack application that connects citizens and city administrators using AI to make issue reporting, tracking, and resolution faster and more effective. Citizens can report issues using photos, while the integrated Google Gemini AI automatically detects, classifies, and prioritizes problems.</p>
@@ -352,12 +370,14 @@ function App() {
                   </a>
                 </div>
               </div>
-            </motion.div>
+            </TiltProjectCard>
 
-            <motion.div className="project-card" variants={fadeInUp}>
-              <div className="project-image-gallery">
-                <img src="/sarcasm-detection.jpeg" alt="Sarcasm Detection desktop application" className="project-img" />
-              </div>
+            <TiltProjectCard variants={fadeInUp}>
+              <ProjectCarousel
+                images={[
+                  { src: '/sarcasm-detection.jpeg', alt: 'Sarcasm Detection desktop application' },
+                ]}
+              />
               <div className="project-content">
                 <h3 className="animated-title">Sarcasm Detection in News Headlines</h3>
                 <p className="project-desc">A hybrid CNN-LSTM model with GloVe word embeddings for detecting sarcasm in news headlines. The project reached 81.4% accuracy on unseen headlines and includes evaluation charts and a desktop GUI.</p>
@@ -365,7 +385,7 @@ function App() {
                   <motion.span variants={popIn}>Python</motion.span><motion.span variants={popIn}>TensorFlow/Keras</motion.span><motion.span variants={popIn}>GloVe</motion.span><motion.span variants={popIn}>NLTK</motion.span><motion.span variants={popIn}>scikit-learn</motion.span><motion.span variants={popIn}>PyQt5</motion.span>
                 </motion.div>
               </div>
-            </motion.div>
+            </TiltProjectCard>
           </div>
         </motion.section>
 
@@ -374,6 +394,7 @@ function App() {
             <h2>Skills & Tools</h2>
             <p>Technologies I use to turn ideas into working products</p>
           </motion.div>
+          <SkillsMarquee skillGroups={skillGroups} />
           <div className="skills-panel">
             {skillGroups.map((group) => (
               <motion.div className="skill-group" variants={fadeInUp} key={group.title}>
@@ -480,22 +501,42 @@ function App() {
           </div>
         </div>
       </footer>
-      {isResumeOpen && (
-        <div className="resume-modal-backdrop" onClick={() => setIsResumeOpen(false)} role="presentation">
-          <section className="resume-modal" role="dialog" aria-modal="true" aria-label="Osho M. resume preview" onClick={(event) => event.stopPropagation()}>
-            <div className="resume-modal-header">
-              <h2>Resume</h2>
-              <div className="resume-modal-controls">
-                <a href="/Osho-Resume.pdf" download="Osho-Resume.pdf">Download</a>
-                <button type="button" onClick={() => setIsResumeOpen(false)} aria-label="Close resume preview">Close</button>
+      <AnimatePresence>
+        {isResumeOpen && (
+          <motion.div
+            className="resume-modal-backdrop"
+            onClick={() => setIsResumeOpen(false)}
+            role="presentation"
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.22 }}
+          >
+            <motion.section
+              className="resume-modal"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Osho M. resume preview"
+              onClick={(event) => event.stopPropagation()}
+              initial={{ opacity: 0, scale: 0.94, y: 18 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 12 }}
+              transition={{ type: 'spring', stiffness: 320, damping: 28 }}
+            >
+              <div className="resume-modal-header">
+                <h2>Resume</h2>
+                <div className="resume-modal-controls">
+                  <a href="/Osho-Resume.pdf" download="Osho-Resume.pdf">Download</a>
+                  <button type="button" onClick={() => setIsResumeOpen(false)} aria-label="Close resume preview">Close</button>
+                </div>
               </div>
-            </div>
-            <div className="resume-frame">
-              <iframe src="/Osho-Resume.pdf" title="Osho M. resume" />
-            </div>
-          </section>
-        </div>
-      )}
+              <div className="resume-frame">
+                <iframe src="/Osho-Resume.pdf" title="Osho M. resume" />
+              </div>
+            </motion.section>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </MotionConfig>
   );
 }
