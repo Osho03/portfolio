@@ -14,13 +14,14 @@ import {
   FaFigma,
   FaGithub,
   FaHtml5,
-  FaJava,
   FaLinkedin,
   FaPython,
   FaReact,
 } from 'react-icons/fa';
 import {
+  SiFlutter,
   SiJavascript,
+  SiMongodb,
   SiMysql,
   SiPostgresql,
 } from 'react-icons/si';
@@ -97,7 +98,6 @@ const skillGroups = [
   {
     title: '💻 Programming Languages',
     skills: [
-      { name: 'Java', icon: FaJava, style: 'java' },
       { name: 'Python', icon: FaPython, style: 'python' },
       { name: 'JavaScript', icon: SiJavascript, style: 'javascript' },
     ],
@@ -110,9 +110,10 @@ const skillGroups = [
     ],
   },
   {
-    title: '⚛️ Frontend Development',
+    title: '📱 Frontend & Mobile Development',
     skills: [
       { name: 'React', icon: FaReact, style: 'react' },
+      { name: 'Flutter', icon: SiFlutter, style: 'flutter' },
     ],
   },
   {
@@ -120,6 +121,7 @@ const skillGroups = [
     skills: [
       { name: 'MySQL', icon: SiMysql, style: 'mysql' },
       { name: 'PostgreSQL', icon: SiPostgresql, style: 'postgresql' },
+      { name: 'MongoDB', icon: SiMongodb, style: 'mongodb' },
     ],
   },
   {

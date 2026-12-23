@@ -935,11 +935,11 @@ main {
 }
 
 .skill-icon.python { color: #3776ab; }
-.skill-icon.java { color: #f89820; }
 .skill-icon.javascript { color: #f7df1e; }
 .skill-icon.html { color: #e34f26; }
 .skill-icon.css { color: #1572b6; }
 .skill-icon.react { color: #61dafb; }
+.skill-icon.flutter { color: #42a5f5; }
 .skill-icon.firebase { color: #ffca28; }
 .skill-icon.mongodb { color: #47a248; }
 .skill-icon.postgresql { color: #4169e1; }
